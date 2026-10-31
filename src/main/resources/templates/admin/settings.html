@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="theme-color" content="#080b11">
+    <title>Shop Settings & AI Configuration - PharmCare 2.0</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/ai-assistant.css}">
+    <style>
+        .settings-card {
+            background: var(--bg-surface, #0f1523);
+            border: 1px solid var(--border-dim);
+            border-radius: var(--radius-md);
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+        }
+        .settings-section-title {
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            margin: 0 0 6px 0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .settings-section-sub {
+            font-size: 0.82rem;
+            color: var(--text-muted);
+            margin: 0 0 20px 0;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+        .form-group-full {
+            grid-column: 1 / -1;
+        }
+        .field-label {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-main);
+            margin-bottom: 6px;
+        }
+        .field-hint {
+            font-size: 0.74rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+        .test-result-box {
+            margin-top: 16px;
+            padding: 14px 18px;
+            border-radius: 8px;
+            background: var(--bg-surface-elevated);
+            border: 1px solid var(--border-dim);
+            display: none;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+<body>
+
+<!-- TOP NAVIGATION BAR -->
+<nav class="cyber-nav">
+    <a th:href="@{/admin/dashboard}" class="brand-section">
+        <div class="brand-logo">&#10010;</div>
+        <div class="brand-title">Pharm<span>Care</span> <span class="v2-pill">v2.0</span></div>
+    </a>
+    <div class="nav-links">
+        <a th:href="@{/admin/dashboard}" class="nav-link">Dashboard</a>
+        <a th:href="@{/admin/sell}" class="nav-link">Billing Desk</a>
+        <a th:href="@{/admin/add-stock}" class="nav-link">Purchase Stock</a>
+        <a th:href="@{/medicines}" class="nav-link">Medicine List</a>
+        <a th:href="@{/admin/edit}" class="nav-link">Edit Stock</a>
+        <a th:href="@{/admin/reports}" class="nav-link">Reports</a>
+        <a th:href="@{/admin/backup}" class="nav-link">Backup</a>
+        <a th:if="${isOwner}" th:href="@{/admin/users}" class="nav-link">Staff</a>
+        <a th:if="${isOwner}" th:href="@{/admin/settings}" class="nav-link active">Settings</a>
+    </div>
+    <div class="nav-actions">
+        <div th:if="${isOwner or isStaff}" style="display: flex; align-items: center; gap: 10px;">
+            <div class="nav-status">
+                <span class="pulse-dot"></span>
+                <span th:text="${isOwner ? '● Owner' : '● Staff'}">● Owner</span>
+            </div>
+            <form th:action="@{/logout}" method="post" style="margin: 0;">
+                <button type="submit" class="btn btn-outline btn-sm">Logout</button>
+            </form>
+        </div>
+    </div>
+</nav>
+
+<div class="main-container">
+    <div class="page-header">
+        <div>
+            <h1 class="page-title">⚙️ Shop Details &amp; AI Configuration</h1>
+            <p class="page-subtitle">Configure your pharmacy fundamentals, contact information, hours, and Gemini AI integration</p>
+        </div>
+        <div>
+            <a th:href="@{/admin/dashboard}" class="btn btn-outline btn-sm">← Back to Dashboard</a>
+        </div>
+    </div>
+
+    <!-- FLASH SUCCESS MESSAGE -->
+    <div th:if="${success}" class="alert alert-success" style="margin-bottom: 20px;">
+        <span th:text="${success}">Settings updated successfully!</span>
+    </div>
+
+    <form th:action="@{/admin/settings}" th:object="${settings}" method="post">
+        <input type="hidden" th:field="*{id}" />
+
+        <!-- SECTION 1: PHARMACY BUSINESS FUNDAMENTALS -->
+        <div class="settings-card">
+            <h2 class="settings-section-title">🏥 Local Pharmacy Identity &amp; Contact Info</h2>
+            <p class="settings-section-sub">These essential details are used across your customer bills, WhatsApp ordering, and the AI Health Assistant.</p>
+
+            <div class="form-grid">
+                <div>
+                    <label class="field-label" for="shopName">Shop Name</label>
+                    <input type="text" id="shopName" th:field="*{shopName}" class="cyber-input" required />
+                    <div class="field-hint">Official trade name of your pharmacy</div>
+                </div>
+
+                <div>
+                    <label class="field-label" for="tagLine">Store Tagline / Subtitle</label>
+                    <input type="text" id="tagLine" th:field="*{tagLine}" class="cyber-input" />
+                    <div class="field-hint">e.g. Your Trusted Neighborhood Pharmacy</div>
+                </div>
+
+                <div>
+                    <label class="field-label" for="ownerName">Owner / Pharmacist In-Charge</label>
+                    <input type="text" id="ownerName" th:field="*{ownerName}" class="cyber-input" />
+                </div>
+
+                <div>
+                    <label class="field-label" for="ownerPhone">Owner Phone / Mobile Number</label>
+                    <input type="text" id="ownerPhone" th:field="*{ownerPhone}" class="cyber-input" required />
+                    <div class="field-hint">For management and emergency escalation</div>
+                </div>
+
+                <div>
+                    <label class="field-label" for="staffPhone">Staff Counter / Billing Phone</label>
+                    <input type="text" id="staffPhone" th:field="*{staffPhone}" class="cyber-input" required />
+                    <div class="field-hint">Primary number for customer inquiries</div>
+                </div>
+
+                <div>
+                    <label class="field-label" for="whatsappNumber">WhatsApp Order Number</label>
+                    <input type="text" id="whatsappNumber" th:field="*{whatsappNumber}" class="cyber-input" />
+                    <div class="field-hint">Customers can send prescription photos here</div>
+                </div>
+
+                <div>
+                    <label class="field-label" for="businessEmail">Official Business Email</label>
+                    <input type="email" id="businessEmail" th:field="*{businessEmail}" class="cyber-input" />
+                </div>
+
+                <div>
+                    <label class="field-label" for="drugLicenseNumber">Drug License Number (Form 20B/21B)</label>
+                    <input type="text" id="drugLicenseNumber" th:field="*{drugLicenseNumber}" class="cyber-input" />
+                </div>
+
+                <div>
+                    <label class="field-label" for="gstin">GSTIN Identification Number</label>
+                    <input type="text" id="gstin" th:field="*{gstin}" class="cyber-input" />
+                </div>
+
+                <div class="form-group-full">
+                    <label class="field-label" for="shopAddress">Physical Store Address</label>
+                    <input type="text" id="shopAddress" th:field="*{shopAddress}" class="cyber-input" required />
+                </div>
+
+                <div>
+                    <label class="field-label" for="landmark">Landmark / Directions</label>
+                    <input type="text" id="landmark" th:field="*{landmark}" class="cyber-input" />
+                </div>
+
+                <div>
+                    <label class="field-label" for="workingDays">Working Days</label>
+                    <input type="text" id="workingDays" th:field="*{workingDays}" class="cyber-input" />
+                    <div class="field-hint">e.g. Monday to Sunday (Open 7 Days a week)</div>
+                </div>
+
+                <div>
+                    <label class="field-label" for="openingTime">Daily Opening Time</label>
+                    <input type="text" id="openingTime" th:field="*{openingTime}" class="cyber-input" placeholder="08:00 AM" />
+                </div>
+
+                <div>
+                    <label class="field-label" for="closingTime">Daily Closing Time</label>
+                    <input type="text" id="closingTime" th:field="*{closingTime}" class="cyber-input" placeholder="10:30 PM" />
+                </div>
+
+                <div class="form-group-full">
+                    <label class="field-label" for="emergencyNote">Emergency Service Policy</label>
+                    <input type="text" id="emergencyNote" th:field="*{emergencyNote}" class="cyber-input" />
+                    <div class="field-hint">e.g. 24x7 Emergency on-call urgent medicine delivery available</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SECTION 2: AI ASSISTANT & GOOGLE GEMINI CONFIGURATION -->
+        <div class="settings-card" style="border-color: rgba(0, 229, 255, 0.4);">
+            <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+                <div>
+                    <h2 class="settings-section-title">🤖 Google Gemini AI &amp; Local Medical Engine</h2>
+                    <p class="settings-section-sub" style="margin-bottom: 0;">Integrate cutting-edge conversational intelligence for database queries, reports, and customer OTC guidance.</p>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px;">
+                    <label style="display: flex; align-items: center; gap: 8px; font-size: 0.88rem; cursor: pointer;">
+                        <input type="checkbox" th:field="*{aiAssistantEnabled}" style="width: 18px; height: 18px; accent-color: var(--neon-cyan);" />
+                        <span style="font-weight: 600; color: var(--neon-cyan);">Enable AI Assistant</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-grid" style="margin-top: 16px;">
+                <div class="form-group-full">
+                    <label class="field-label" for="geminiApiKey">Google Gemini API Key (Optional)</label>
+                    <div style="position: relative; display: flex; align-items: center;">
+                        <input type="password" id="geminiApiKey" th:field="*{geminiApiKey}" class="cyber-input" placeholder="AIzaSy..." style="padding-right: 90px;" />
+                        <button type="button" class="btn btn-outline btn-sm" onclick="togglePasswordVisibility('geminiApiKey')" style="position: absolute; right: 6px; padding: 4px 10px; font-size: 0.74rem;">Show</button>
+                    </div>
+                    <div class="field-hint" style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+                        <span>Get your free Gemini API key from <a href="https://aistudio.google.com/app/apikey" target="_blank" style="color: var(--neon-cyan); text-decoration: underline;">Google AI Studio</a>.</span>
+                        <span style="color: var(--neon-green);">🔒 Zero-setup Fallback: If empty, PharmCare's built-in offline engine runs 100% free with 0ms latency!</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="field-label" for="geminiModel">Gemini AI Model</label>
+                    <select id="geminiModel" th:field="*{geminiModel}" class="cyber-select">
+                        <option value="gemini-1.5-flash">gemini-1.5-flash (Fast, Recommended)</option>
+                        <option value="gemini-2.0-flash">gemini-2.0-flash (Next-Gen Ultra Fast)</option>
+                        <option value="gemini-1.5-pro">gemini-1.5-pro (Deep Clinical Reasoning)</option>
+                    </select>
+                </div>
+
+                <div style="display: flex; align-items: flex-end; padding-bottom: 4px;">
+                    <button type="button" class="btn btn-cyber-cyan" id="btnTestAi" onclick="testAiConnection()">
+                        ⚡ Test AI Assistant Response
+                    </button>
+                </div>
+            </div>
+
+            <div id="aiTestResult" class="test-result-box">
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px;">
+                    <strong id="aiTestTitle" style="color: var(--neon-green);">AI Connection Active</strong>
+                    <span id="aiTestSpeed" style="font-family: var(--font-mono); font-size: 0.78rem; color: var(--neon-cyan);">Latency: 45ms</span>
+                </div>
+                <div id="aiTestModel" style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 8px;">Model: gemini-1.5-flash</div>
+                <div id="aiTestBody" style="background: rgba(0,0,0,0.3); padding: 8px 12px; border-radius: 6px; font-size: 0.82rem; color: var(--text-main);"></div>
+            </div>
+        </div>
+
+        <div style="display: flex; justify-content: flex-end; gap: 12px; margin-top: 24px;">
+            <a th:href="@{/admin/dashboard}" class="btn btn-outline">Cancel</a>
+            <button type="submit" class="btn btn-primary" style="padding: 12px 28px; font-size: 0.95rem;">
+                💾 Save All Settings
+            </button>
+        </div>
+    </form>
+</div>
+
+<script>
+    function togglePasswordVisibility(fieldId) {
+        const field = document.getElementById(fieldId);
+        if (field.type === 'password') {
+            field.type = 'text';
+        } else {
+            field.type = 'password';
+        }
+    }
+
+    function testAiConnection() {
+        const btn = document.getElementById('btnTestAi');
+        const box = document.getElementById('aiTestResult');
+        const title = document.getElementById('aiTestTitle');
+        const speed = document.getElementById('aiTestSpeed');
+        const model = document.getElementById('aiTestModel');
+        const body = document.getElementById('aiTestBody');
+
+        btn.disabled = true;
+        btn.innerHTML = 'Testing...';
+        box.style.display = 'none';
+
+        fetch('/admin/settings/test-ai', {
+            method: 'POST'
+        })
+        .then(res => res.json())
+        .then(data => {
+            btn.disabled = false;
+            btn.innerHTML = '⚡ Test AI Assistant Response';
+            box.style.display = 'block';
+
+            if (data.success) {
+                title.textContent = '✅ AI Engine Connected & Operational!';
+                title.style.color = 'var(--neon-green)';
+                speed.textContent = 'Response Time: ' + data.durationMs + 'ms';
+                model.textContent = 'Engine / Model: ' + data.modelUsed;
+                body.textContent = data.sampleReply ? data.sampleReply.substring(0, 240) + '...' : 'Response verified successfully.';
+            } else {
+                title.textContent = '⚠️ Test Notice';
+                title.style.color = 'var(--neon-amber)';
+                body.textContent = 'Could not get response from AI engine.';
+            }
+        })
+        .catch(err => {
+            btn.disabled = false;
+            btn.innerHTML = '⚡ Test AI Assistant Response';
+            box.style.display = 'block';
+            title.textContent = '❌ Connection Error';
+            title.style.color = 'var(--neon-crimson)';
+            body.textContent = 'Error testing AI connection: ' + err.message;
+        });
+    }
+</script>
+
+<!-- Embedded AI Assistant -->
+<script>window.PHARMCARE_AI_ROLE = 'ADMIN';</script>
+<script th:src="@{/js/ai-assistant.js}"></script>
+</body>
+</html>

@@ -10,8 +10,9 @@
     <link rel="manifest" th:href="@{/manifest.json}">
     <link rel="icon" type="image/png" sizes="192x192" th:href="@{/img/icon-192.png}">
     <link rel="apple-touch-icon" th:href="@{/img/icon-192.png}">
-    <title>Medicine List - PharmCare</title>
+    <title>Medicine List - PharmCare 2.0</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/ai-assistant.css}">
     <style>
         /* Modern Interactive Components & Animations */
         @keyframes rowEntrance {
@@ -299,7 +300,7 @@
 <nav class="cyber-nav">
     <a th:href="@{/admin/dashboard}" class="brand-section">
         <div class="brand-logo">&#10010;</div>
-        <div class="brand-title">Pharm<span>Care</span></div>
+        <div class="brand-title">Pharm<span>Care</span> <span class="v2-pill">v2.0</span></div>
     </a>
     <div class="nav-links">
         <a th:href="@{/admin/dashboard}" class="nav-link">Dashboard</a>
@@ -310,6 +311,7 @@
         <a th:href="@{/admin/reports}" class="nav-link">Reports</a>
         <a th:href="@{/admin/backup}" class="nav-link">Backup</a>
         <a th:if="${isOwner}" th:href="@{/admin/users}" class="nav-link">Staff</a>
+        <a th:if="${isOwner}" th:href="@{/admin/settings}" class="nav-link">Settings</a>
     </div>
     <div class="nav-actions">
         <div th:if="${isOwner or isStaff}" style="display: flex; align-items: center; gap: 10px;">
@@ -344,6 +346,31 @@
             <div style="font-family: var(--font-mono); font-size: 0.85rem; color: var(--text-muted);" id="catalogCounter">
                 Showing <span th:text="${medicines.size()}" style="color: var(--neon-green); font-weight: 700;">0</span> items
             </div>
+        </div>
+    </div>
+
+    <!-- LOCAL SHOP DETAILS & AI HEALTH GUIDE HERO BANNER -->
+    <div style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 27, 75, 0.8) 50%, rgba(6, 78, 59, 0.8) 100%); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: var(--radius-md); padding: 18px 22px; margin-bottom: 20px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px;">
+        <div>
+            <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 4px; flex-wrap: wrap;">
+                <h2 style="font-size: 1.15rem; font-weight: 700; color: var(--text-bright); margin: 0;" th:text="${shopSettings.shopName}">PharmCare Pharmacy</h2>
+                <span class="v2-pill">v2.0 AI-Enabled</span>
+            </div>
+            <p style="font-size: 0.84rem; color: var(--text-main); margin: 0 0 8px 0;" th:text="${shopSettings.tagLine}">Your Trusted Local Neighborhood Pharmacy</p>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap; font-size: 0.78rem; color: var(--text-muted);">
+                <span>⏰ Hours: <strong style="color: var(--neon-green);" th:text="${shopSettings.openingTime + ' – ' + shopSettings.closingTime}">08:00 AM – 10:30 PM</strong></span>
+                <span>📞 Counter: <a th:href="'tel:' + ${shopSettings.staffPhone}" style="color: var(--neon-cyan); text-decoration: underline;" th:text="${shopSettings.staffPhone}">+91 98765 12340</a></span>
+                <span>💬 WhatsApp Orders: <a th:href="'https://wa.me/' + ${shopSettings.cleanWhatsappNumber}" target="_blank" style="color: var(--neon-green); text-decoration: underline;" th:text="${shopSettings.whatsappNumber}">+91 98765 43210</a></span>
+                <span>📍 <span th:text="${shopSettings.shopAddress}">Main Market</span></span>
+            </div>
+        </div>
+        <div style="display: flex; gap: 10px; align-items: center; flex-wrap: wrap;">
+            <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('aiLauncherBtn').click()" style="display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 0 15px rgba(0, 229, 255, 0.3);">
+                🤖 Ask AI Health Guide
+            </button>
+            <a th:href="'https://wa.me/' + ${shopSettings.cleanWhatsappNumber}" target="_blank" class="btn btn-outline btn-sm" style="color: #22c55e; border-color: rgba(34, 197, 94, 0.4);">
+                💬 WhatsApp Order
+            </a>
         </div>
     </div>
 
@@ -400,7 +427,7 @@
                         </div>
                         <div th:if="${med.composition != null and !med.composition.isEmpty() and med.quantity <= 5}">
                             <button type="button" class="btn-sub-badge"
-                                    th:onclick="'quickSearchSalt(\'' + ${#strings.escapeJavaScript(med.composition)} + '\')'">
+                                    th:data-composition="${med.composition}" onclick="quickSearchSalt(this.getAttribute('data-composition'))">
                                 &#128269; Find Same Medicine (Substitutes)
                             </button>
                         </div>
@@ -631,5 +658,13 @@
     }
     /*]]>*/
 </script>
+
+<!-- Embedded AI Assistant -->
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    window.PHARMCARE_AI_ROLE = /*[[${isOwner or isStaff ? 'STAFF' : 'CUSTOMER'}]]*/ 'CUSTOMER';
+    /*]]>*/
+</script>
+<script th:src="@{/js/ai-assistant.js}"></script>
 </body>
 </html>

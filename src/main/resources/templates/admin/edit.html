@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -12,6 +12,7 @@
     <link rel="apple-touch-icon" th:href="@{/img/icon-192.png}">
     <title>Edit Stock &amp; Entry Corrections - PharmCare</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/ai-assistant.css}">
 </head>
 <body>
 
@@ -20,7 +21,7 @@
 <nav class="cyber-nav">
     <a th:href="@{/admin/dashboard}" class="brand-section">
         <div class="brand-logo">&#10010;</div>
-        <div class="brand-title">Pharm<span>Care</span></div>
+        <div class="brand-title">Pharm<span>Care</span> <span class="v2-pill">v2.0</span></div>
     </a>
     <div class="nav-links">
         <a th:href="@{/admin/dashboard}" class="nav-link">Dashboard</a>
@@ -31,6 +32,7 @@
         <a th:href="@{/admin/reports}" class="nav-link">Reports</a>
         <a th:href="@{/admin/backup}" class="nav-link">Backup</a>
         <a th:if="${isOwner}" th:href="@{/admin/users}" class="nav-link">Staff</a>
+        <a th:if="${isOwner}" th:href="@{/admin/settings}" class="nav-link">Settings</a>
     </div>
     <div class="nav-actions">
         <div th:if="${isOwner or isStaff}" style="display: flex; align-items: center; gap: 10px;">
@@ -351,5 +353,7 @@
     /*]]>*/
 </script>
 
+<script>window.PHARMCARE_AI_ROLE = 'STAFF';</script>
+<script th:src="@{/js/ai-assistant.js}"></script>
 </body>
 </html>

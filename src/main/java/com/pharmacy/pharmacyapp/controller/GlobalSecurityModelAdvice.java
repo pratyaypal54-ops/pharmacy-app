@@ -1,11 +1,21 @@
 package com.pharmacy.pharmacyapp.controller;
 
+import com.pharmacy.pharmacyapp.model.ShopSettings;
+import com.pharmacy.pharmacyapp.service.ShopSettingsService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ModelAttribute;
 
 @ControllerAdvice
 public class GlobalSecurityModelAdvice {
+
+    private final ShopSettingsService shopSettingsService;
+
+    @Autowired
+    public GlobalSecurityModelAdvice(ShopSettingsService shopSettingsService) {
+        this.shopSettingsService = shopSettingsService;
+    }
 
     @ModelAttribute("isOwner")
     public boolean isOwner(Authentication authentication) {
@@ -31,5 +41,14 @@ public class GlobalSecurityModelAdvice {
             return null;
         }
         return authentication.getName();
+    }
+
+    @ModelAttribute("shopSettings")
+    public ShopSettings shopSettings() {
+        try {
+            return shopSettingsService.getSettings();
+        } catch (Exception e) {
+            return new ShopSettings();
+        }
     }
 }

@@ -44,17 +44,17 @@ public class BackupService {
     }
 
     public byte[] generateDatabaseDump() throws Exception {
-        // Try mysqldump first if installed in standard location
+        // Try mysqldump first if installed in standard location and running on MySQL
         File mysqldump = new File("C:\\Program Files\\MySQL\\MySQL Server 8.0\\bin\\mysqldump.exe");
-        if (mysqldump.exists()) {
+        if (mysqldump.exists() && !"sa".equalsIgnoreCase(dbUser)) {
             try {
                 return dumpWithMysqldump(mysqldump.getAbsolutePath());
             } catch (Exception e) {
-                System.err.println("mysqldump failed, falling back to JDBC dump: " + e.getMessage());
+                System.err.println("mysqldump notice, falling back to universal JDBC dump: " + e.getMessage());
             }
         }
 
-        // Fallback: Pure JDBC backup
+        // Universal JDBC backup (works on both embedded database and MySQL)
         return dumpWithJdbc();
     }
 
@@ -92,9 +92,8 @@ public class BackupService {
         sql.append("-- Exported: ").append(timestamp).append("\n");
         sql.append("-- Database: pharmacy_db\n");
         sql.append("-- ========================================================\n\n");
-        sql.append("SET FOREIGN_KEY_CHECKS=0;\n\n");
 
-        String[] tables = {"admin_user", "medicine", "sales_transaction", "stock_addition", "stock_adjustment"};
+        String[] tables = {"admin_user", "medicine", "sales_transaction", "stock_addition", "stock_adjustment", "shop_settings"};
 
         try (Connection conn = dataSource.getConnection()) {
             for (String table : tables) {
@@ -106,7 +105,6 @@ public class BackupService {
             }
         }
 
-        sql.append("SET FOREIGN_KEY_CHECKS=1;\n");
         sql.append("-- ========================================================\n");
         sql.append("-- BACKUP COMPLETED SUCCESSFULLY\n");
         sql.append("-- ========================================================\n");
@@ -117,13 +115,16 @@ public class BackupService {
     private void dumpTable(Connection conn, String tableName, StringBuilder sql) throws Exception {
         sql.append("-- Table structure and data for `").append(tableName).append("`\n");
 
-        // Fetch create table
-        try (Statement stmt = conn.createStatement();
-             ResultSet rs = stmt.executeQuery("SHOW CREATE TABLE `" + tableName + "`")) {
-            if (rs.next()) {
-                String createTableSql = rs.getString(2);
-                sql.append("DROP TABLE IF EXISTS `").append(tableName).append("`;\n");
-                sql.append(createTableSql).append(";\n\n");
+        // Fetch create table if supported by engine
+        try (Statement stmt = conn.createStatement()) {
+            try (ResultSet rs = stmt.executeQuery("SHOW CREATE TABLE `" + tableName + "`")) {
+                if (rs.next()) {
+                    String createTableSql = rs.getString(2);
+                    sql.append("DROP TABLE IF EXISTS `").append(tableName).append("`;\n");
+                    sql.append(createTableSql).append(";\n\n");
+                }
+            } catch (Exception ignored) {
+                // Ignore if SHOW CREATE TABLE is not supported
             }
         }
 

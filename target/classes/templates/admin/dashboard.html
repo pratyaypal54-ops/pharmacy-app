@@ -2,7 +2,7 @@
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <meta name="theme-color" content="#080b11">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-capable" content="yes">
@@ -10,17 +10,17 @@
     <link rel="manifest" th:href="@{/manifest.json}">
     <link rel="icon" type="image/png" sizes="192x192" th:href="@{/img/icon-192.png}">
     <link rel="apple-touch-icon" th:href="@{/img/icon-192.png}">
-    <title>Admin Dashboard - PharmCare</title>
+    <title>Admin Dashboard - PharmCare 2.0</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" th:href="@{/css/ai-assistant.css}">
 </head>
 <body>
 
-<!-- CYBER NAVIGATION BAR -->
 <!-- TOP NAVIGATION BAR -->
 <nav class="cyber-nav">
     <a th:href="@{/admin/dashboard}" class="brand-section">
         <div class="brand-logo">&#10010;</div>
-        <div class="brand-title">Pharm<span>Care</span></div>
+        <div class="brand-title">Pharm<span>Care</span> <span class="v2-pill">v2.0</span></div>
     </a>
     <div class="nav-links">
         <a th:href="@{/admin/dashboard}" class="nav-link active">Dashboard</a>
@@ -31,6 +31,7 @@
         <a th:href="@{/admin/reports}" class="nav-link">Reports</a>
         <a th:href="@{/admin/backup}" class="nav-link">Backup</a>
         <a th:if="${isOwner}" th:href="@{/admin/users}" class="nav-link">Staff</a>
+        <a th:if="${isOwner}" th:href="@{/admin/settings}" class="nav-link">Settings</a>
     </div>
     <div class="nav-actions">
         <div th:if="${isOwner or isStaff}" style="display: flex; align-items: center; gap: 10px;">
@@ -52,11 +53,39 @@
     <div class="page-header">
         <div>
             <h1 class="page-title">&#128421; Shop Dashboard</h1>
-            <p class="page-subtitle" th:text="${isOwner ? 'Sales summary, medicine stock alerts, and quick shop actions' : 'Sales summary, medicine stock alerts, and quick shop actions'}">Dashboard overview</p>
+            <p class="page-subtitle" th:text="${shopSettings != null ? shopSettings.shopName + ' - ' + shopSettings.tagLine : 'Sales summary, medicine stock alerts, and quick shop actions'}">Dashboard overview</p>
         </div>
         <div style="display: flex; gap: 8px;">
+            <button type="button" class="btn btn-cyber-cyan btn-sm" onclick="document.getElementById('aiLauncherBtn').click()">
+                🤖 AI Copilot
+            </button>
             <a th:href="@{/admin/sell}" class="btn btn-primary btn-sm">&#128179; Billing Desk</a>
-            <a th:href="@{/admin/add-stock}" class="btn btn-cyber-cyan btn-sm">&#128230; Purchase Stock</a>
+            <a th:href="@{/admin/add-stock}" class="btn btn-outline btn-sm">&#128230; Purchase Stock</a>
+        </div>
+    </div>
+
+    <!-- AI COPILOT INTERACTIVE ASSISTANT CARD FOR EASY OPERATION -->
+    <div style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 27, 75, 0.7) 50%, rgba(6, 78, 59, 0.7) 100%); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: var(--radius-md); padding: 18px 22px; margin-bottom: 22px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
+            <div style="display: flex; align-items: center; gap: 10px;">
+                <span style="font-size: 1.5rem;">🤖</span>
+                <div>
+                    <h3 style="color: var(--neon-cyan); margin: 0; font-size: 1.05rem;">PharmCare Pro AI Copilot &amp; Assistant</h3>
+                    <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0;">Ask anything in plain English or click quick prompts below to inspect database records, stock, and reports.</p>
+                </div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('aiLauncherBtn').click()" style="display: inline-flex; align-items: center; gap: 6px;">
+                💬 Open Full AI Chat
+            </button>
+        </div>
+
+        <!-- QUICK PROMPT PILLS -->
+        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <button type="button" class="ai-suggestion-chip" onclick="quickAiAsk('Show me low stock items and shelf locations')">⚠️ Low Stock Alerts</button>
+            <button type="button" class="ai-suggestion-chip" onclick="quickAiAsk('What is our today sales and profit report?')">📊 Today's Sales &amp; Profit</button>
+            <button type="button" class="ai-suggestion-chip" onclick="quickAiAsk('What is our total stock inventory valuation?')">📦 Inventory Valuation</button>
+            <button type="button" class="ai-suggestion-chip" onclick="quickAiAsk('How do I operate this app? Show easy guide')">📖 Beginner Operator Tutorial</button>
+            <button type="button" class="ai-suggestion-chip" onclick="quickAiAsk('What are our shop timings and contact numbers?')">🏢 Store Hours &amp; Phone</button>
         </div>
     </div>
 
@@ -129,11 +158,17 @@
             <span class="action-desc">Customer billing history with invoice details, items sold, and discount records.</span>
         </a>
 
-        <!-- OWNER ONLY ACCESS CENTER -->
+        <!-- OWNER ONLY ACCESS & SETTINGS -->
         <a th:if="${isOwner}" th:href="@{/admin/users}" class="action-tile">
             <span class="action-icon">&#128101;</span>
             <span class="action-title">Staff Management &amp; Access</span>
             <span class="action-desc">Create employee accounts, reset staff passwords, and manage permissions.</span>
+        </a>
+
+        <a th:if="${isOwner}" th:href="@{/admin/settings}" class="action-tile">
+            <span class="action-icon">⚙️</span>
+            <span class="action-title">Shop Details &amp; AI Setup</span>
+            <span class="action-desc">Configure pharmacy hours, owner/staff contacts, and Google Gemini API key.</span>
         </a>
 
         <a th:href="@{/admin/backup}" class="action-tile">
@@ -181,5 +216,29 @@
     </div>
 </div>
 
+<script>
+    function quickAiAsk(prompt) {
+        const launcher = document.getElementById('aiLauncherBtn');
+        if (launcher && document.getElementById('aiChatWindow').style.display === 'none') {
+            launcher.click();
+        }
+        setTimeout(() => {
+            const input = document.getElementById('aiChatInput');
+            if (input) {
+                input.value = prompt;
+                const sendBtn = document.getElementById('aiSendBtn');
+                if (sendBtn) sendBtn.click();
+            }
+        }, 150);
+    }
+</script>
+
+<!-- Embedded AI Assistant -->
+<script th:inline="javascript">
+    /*<![CDATA[*/
+    window.PHARMCARE_AI_ROLE = /*[[${isOwner ? 'ADMIN' : 'STAFF'}]]*/ 'STAFF';
+    /*]]>*/
+</script>
+<script th:src="@{/js/ai-assistant.js}"></script>
 </body>
 </html>

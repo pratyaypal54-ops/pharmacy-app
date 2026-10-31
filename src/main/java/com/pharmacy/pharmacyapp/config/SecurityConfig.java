@@ -4,6 +4,7 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configurers.AbstractHttpConfigurer;
+import org.springframework.security.config.annotation.web.configurers.HeadersConfigurer;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -20,16 +21,17 @@ public class SecurityConfig {
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
             .authorizeHttpRequests(auth -> auth
-                // Public pages and static resources - open to everyone
+                // Public pages, static resources, and embedded database console
                 .requestMatchers(
-                    "/", "/medicines", "/api/medicines/**", "/css/**", "/js/**", "/img/**",
-                    "/manifest.json", "/favicon.ico", "/login", "/error"
+                    "/", "/medicines", "/api/medicines/**", "/api/ai/**", "/css/**", "/js/**", "/img/**",
+                    "/manifest.json", "/favicon.ico", "/login", "/error", "/h2-console/**"
                 ).permitAll()
 
                 // OWNER-ONLY (ADMIN) confidential area:
-                // Managing staff accounts, creating logins and resetting passwords
+                // Managing staff accounts, creating logins, shop settings, and resetting passwords
                 .requestMatchers(
-                    "/admin/users", "/admin/users/**"
+                    "/admin/users", "/admin/users/**",
+                    "/admin/settings", "/admin/settings/**"
                 ).hasRole("ADMIN")
 
                 // ALL OTHER OPERATIONAL AREAS accessible by BOTH Owner and Staff:
@@ -63,7 +65,8 @@ public class SecurityConfig {
                 .deleteCookies("JSESSIONID", "remember-me")
                 .permitAll()
             )
-            .csrf(AbstractHttpConfigurer::disable);
+            .csrf(AbstractHttpConfigurer::disable)
+            .headers(headers -> headers.frameOptions(HeadersConfigurer.FrameOptionsConfig::disable));
 
         return http.build();
     }
