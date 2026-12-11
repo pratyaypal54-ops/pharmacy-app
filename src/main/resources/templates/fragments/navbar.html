@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<body>
+<nav th:fragment="navbar(activeTab)" class="cyber-nav">
+    <a th:href="@{${(isOwner or isStaff) ? '/admin/dashboard' : '/medicines'}}" class="brand-section">
+        <div class="brand-logo">&#10010;</div>
+        <div class="brand-title">Pharm<span>Care</span></div>
+    </a>
+
+    <div class="nav-links">
+        <a th:if="${isOwner or isStaff}" th:href="@{/admin/dashboard}" class="nav-link"
+           th:classappend="${activeTab == 'dashboard' ? 'active' : ''}">Dashboard</a>
+        <a th:if="${isOwner or isStaff}" th:href="@{/admin/sell}" class="nav-link"
+           th:classappend="${activeTab == 'sell' ? 'active' : ''}">Billing</a>
+        <a th:if="${isOwner or isStaff}" th:href="@{/admin/add-stock}" class="nav-link"
+           th:classappend="${activeTab == 'add-stock' ? 'active' : ''}">Add Stock</a>
+        <a th:href="@{/medicines}" class="nav-link"
+           th:classappend="${activeTab == 'medicines' ? 'active' : ''}">Catalog</a>
+        <a th:if="${isOwner or isStaff}" th:href="@{/admin/edit}" class="nav-link"
+           th:classappend="${activeTab == 'edit' ? 'active' : ''}">Adjust Stock</a>
+        <a th:if="${isOwner or isStaff}" th:href="@{/admin/reports}" class="nav-link"
+           th:classappend="${activeTab == 'reports' ? 'active' : ''}">Reports</a>
+        <a th:if="${isOwner or isStaff}" th:href="@{/admin/backup}" class="nav-link"
+           th:classappend="${activeTab == 'backup' ? 'active' : ''}">Backup</a>
+        <a th:if="${isOwner}" th:href="@{/admin/users}" class="nav-link"
+           th:classappend="${activeTab == 'users' ? 'active' : ''}">Staff</a>
+        <a th:if="${isOwner}" th:href="@{/admin/settings}" class="nav-link"
+           th:classappend="${activeTab == 'settings' ? 'active' : ''}">Settings</a>
+    </div>
+
+    <div class="nav-actions">
+        <div th:if="${isOwner or isStaff}" style="display: flex; align-items: center; gap: 8px;">
+            <div class="nav-status">
+                <span class="pulse-dot"></span>
+                <span th:text="${isOwner ? 'Owner' : 'Staff'}">Staff</span>
+            </div>
+            <form th:action="@{/logout}" method="post" style="margin: 0;">
+                <button type="submit" class="btn btn-outline btn-sm">Logout</button>
+            </form>
+        </div>
+        <div th:unless="${isOwner or isStaff}">
+            <a th:href="@{/login}" class="btn btn-outline btn-sm">Staff Login</a>
+        </div>
+    </div>
+</nav>
+</body>
+</html>

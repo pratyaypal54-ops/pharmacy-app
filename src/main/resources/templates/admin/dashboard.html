@@ -17,76 +17,35 @@
 <body>
 
 <!-- TOP NAVIGATION BAR -->
-<nav class="cyber-nav">
-    <a th:href="@{/admin/dashboard}" class="brand-section">
-        <div class="brand-logo">&#10010;</div>
-        <div class="brand-title">Pharm<span>Care</span> <span class="v2-pill">v2.0</span></div>
-    </a>
-    <div class="nav-links">
-        <a th:href="@{/admin/dashboard}" class="nav-link active">Dashboard</a>
-        <a th:href="@{/admin/sell}" class="nav-link">Billing Desk</a>
-        <a th:href="@{/admin/add-stock}" class="nav-link">Purchase Stock</a>
-        <a th:href="@{/medicines}" class="nav-link">Medicine List</a>
-        <a th:href="@{/admin/edit}" class="nav-link">Edit Stock</a>
-        <a th:href="@{/admin/reports}" class="nav-link">Reports</a>
-        <a th:href="@{/admin/backup}" class="nav-link">Backup</a>
-        <a th:if="${isOwner}" th:href="@{/admin/users}" class="nav-link">Staff</a>
-        <a th:if="${isOwner}" th:href="@{/admin/settings}" class="nav-link">Settings</a>
-    </div>
-    <div class="nav-actions">
-        <div th:if="${isOwner or isStaff}" style="display: flex; align-items: center; gap: 10px;">
-            <div class="nav-status">
-                <span class="pulse-dot"></span>
-                <span th:text="${isOwner ? '● Owner' : '● Staff'}">● Staff</span>
-            </div>
-            <form th:action="@{/logout}" method="post" style="margin: 0;">
-                <button type="submit" class="btn btn-outline btn-sm">Logout</button>
-            </form>
-        </div>
-        <div th:unless="${isOwner or isStaff}">
-            <a th:href="@{/login}" class="btn btn-outline btn-sm">&#128274; Staff Login</a>
-        </div>
-    </div>
-</nav>
+<nav th:replace="~{fragments/navbar :: navbar('dashboard')}"></nav>
 
 <div class="main-container">
     <div class="page-header">
         <div>
-            <h1 class="page-title">&#128421; Shop Dashboard</h1>
-            <p class="page-subtitle" th:text="${shopSettings != null ? shopSettings.shopName + ' - ' + shopSettings.tagLine : 'Sales summary, medicine stock alerts, and quick shop actions'}">Dashboard overview</p>
+            <h1 class="page-title">Dashboard</h1>
+            <p class="page-subtitle" th:text="${shopSettings != null ? shopSettings.shopName + ' — ' + shopSettings.tagLine : 'Sales summary, stock alerts, and daily operations'}">Dashboard overview</p>
         </div>
-        <div style="display: flex; gap: 8px;">
-            <button type="button" class="btn btn-cyber-cyan btn-sm" onclick="document.getElementById('aiLauncherBtn').click()">
-                🤖 AI Copilot
-            </button>
-            <a th:href="@{/admin/sell}" class="btn btn-primary btn-sm">&#128179; Billing Desk</a>
-            <a th:href="@{/admin/add-stock}" class="btn btn-outline btn-sm">&#128230; Purchase Stock</a>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+            <a th:href="@{/admin/sell}" class="btn btn-primary btn-sm">+ New Bill</a>
+            <a th:href="@{/admin/add-stock}" class="btn btn-outline btn-sm">+ Add Stock</a>
         </div>
     </div>
 
-    <!-- AI COPILOT INTERACTIVE ASSISTANT CARD FOR EASY OPERATION -->
-    <div style="background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 27, 75, 0.7) 50%, rgba(6, 78, 59, 0.7) 100%); border: 1px solid rgba(0, 229, 255, 0.35); border-radius: var(--radius-md); padding: 18px 22px; margin-bottom: 22px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px;">
-            <div style="display: flex; align-items: center; gap: 10px;">
-                <span style="font-size: 1.5rem;">🤖</span>
-                <div>
-                    <h3 style="color: var(--neon-cyan); margin: 0; font-size: 1.05rem;">PharmCare Pro AI Copilot &amp; Assistant</h3>
-                    <p style="font-size: 0.78rem; color: var(--text-muted); margin: 0;">Ask anything in plain English or click quick prompts below to inspect database records, stock, and reports.</p>
-                </div>
+    <!-- COMPACT GLASS AI QUICK BAR -->
+    <div class="cyber-card" style="padding: 14px 18px; margin-bottom: 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
+        <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+            <span style="font-size: 1.1rem;">✨</span>
+            <span style="font-size: 0.86rem; font-weight: 600; color: var(--text-bright);">AI Copilot</span>
+            <div style="display: flex; flex-wrap: wrap; gap: 6px;">
+                <button type="button" class="ai-suggestion-chip" onclick="quickAiAsk('Show me low stock items and shelf locations')">Low Stock</button>
+                <button type="button" class="ai-suggestion-chip" onclick="quickAiAsk('What is our today sales and profit report?')">Today's Sales</button>
+                <button type="button" class="ai-suggestion-chip" onclick="quickAiAsk('What is our total stock inventory valuation?')">Valuation</button>
+                <button type="button" class="ai-suggestion-chip" onclick="quickAiAsk('How do I operate this app? Show easy guide')">Quick Guide</button>
             </div>
-            <button type="button" class="btn btn-primary btn-sm" onclick="document.getElementById('aiLauncherBtn').click()" style="display: inline-flex; align-items: center; gap: 6px;">
-                💬 Open Full AI Chat
-            </button>
         </div>
-
-        <!-- QUICK PROMPT PILLS -->
-        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
-            <button type="button" class="ai-suggestion-chip" onclick="quickAiAsk('Show me low stock items and shelf locations')">⚠️ Low Stock Alerts</button>
-            <button type="button" class="ai-suggestion-chip" onclick="quickAiAsk('What is our today sales and profit report?')">📊 Today's Sales &amp; Profit</button>
-            <button type="button" class="ai-suggestion-chip" onclick="quickAiAsk('What is our total stock inventory valuation?')">📦 Inventory Valuation</button>
-            <button type="button" class="ai-suggestion-chip" onclick="quickAiAsk('How do I operate this app? Show easy guide')">📖 Beginner Operator Tutorial</button>
-            <button type="button" class="ai-suggestion-chip" onclick="quickAiAsk('What are our shop timings and contact numbers?')">🏢 Store Hours &amp; Phone</button>
-        </div>
+        <button type="button" class="btn btn-cyber-cyan btn-sm" onclick="document.getElementById('aiLauncherBtn').click()">
+            Open Chat
+        </button>
     </div>
 
     <!-- KPI STATS CARDS -->
@@ -129,64 +88,35 @@
     <!-- QUICK WORKFLOW TILES -->
     <div class="action-grid">
         <a th:href="@{/admin/sell}" class="action-tile">
-            <span class="action-icon">&#128179;</span>
-            <span class="action-title">Patient Dispense</span>
-            <span class="action-desc">Record customer info, apply discounts, multi-item live review cart, and dispense.</span>
+            <span class="action-title">Billing &amp; Dispense</span>
+            <span class="action-desc">Create customer bills, apply discounts, and deduct stock.</span>
         </a>
 
         <a th:href="@{/admin/add-stock}" class="action-tile">
-            <span class="action-icon">&#128230;</span>
-            <span class="action-title">Inward Restock</span>
-            <span class="action-desc">Record provider manifest, stage incoming medicines, and update inventory.</span>
+            <span class="action-title">Receive Stock</span>
+            <span class="action-desc">Log supplier deliveries and update medicine pricing.</span>
         </a>
 
         <a th:href="@{/admin/edit}" class="action-tile">
-            <span class="action-icon">&#9881;</span>
-            <span class="action-title">Audit / Correction</span>
-            <span class="action-desc">Fix stock discrepancies, MRP price errors, and category typos with audit logs.</span>
-        </a>
-
-        <a th:href="@{/admin/history/stock}" class="action-tile">
-            <span class="action-icon">&#128220;</span>
-            <span class="action-title">Stock Inward History</span>
-            <span class="action-desc">Historical supplier intake logs with provider contact details and timestamps.</span>
+            <span class="action-title">Adjust Inventory</span>
+            <span class="action-desc">Correct stock counts, prices, or categories with audit logs.</span>
         </a>
 
         <a th:href="@{/admin/reports}" class="action-tile">
-            <span class="action-icon">&#128202;</span>
-            <span class="action-title">Sales History &amp; Invoices</span>
-            <span class="action-desc">Customer billing history with invoice details, items sold, and discount records.</span>
-        </a>
-
-        <!-- OWNER ONLY ACCESS & SETTINGS -->
-        <a th:if="${isOwner}" th:href="@{/admin/users}" class="action-tile">
-            <span class="action-icon">&#128101;</span>
-            <span class="action-title">Staff Management &amp; Access</span>
-            <span class="action-desc">Create employee accounts, reset staff passwords, and manage permissions.</span>
-        </a>
-
-        <a th:if="${isOwner}" th:href="@{/admin/settings}" class="action-tile">
-            <span class="action-icon">⚙️</span>
-            <span class="action-title">Shop Details &amp; AI Setup</span>
-            <span class="action-desc">Configure pharmacy hours, owner/staff contacts, and Google Gemini API key.</span>
-        </a>
-
-        <a th:href="@{/admin/backup}" class="action-tile">
-            <span class="action-icon">&#128190;</span>
-            <span class="action-title">Database Cloud Backup</span>
-            <span class="action-desc">One-click SQL database snapshot download and Google Drive automated protection.</span>
+            <span class="action-title">Reports &amp; Invoices</span>
+            <span class="action-desc">Review sales history, inward stock batches, and audits.</span>
         </a>
     </div>
 
     <!-- LOW STOCK ATTENTION SECTION (IF ANY) -->
-    <div th:if="${lowStockCount > 0}" style="margin-top: 16px; margin-bottom: 32px;">
-        <div class="table-container" style="border-color: rgba(255, 183, 3, 0.3);">
-            <div class="table-toolbar" style="background: rgba(255, 183, 3, 0.08);">
+    <div th:if="${lowStockCount > 0}" style="margin-top: 12px; margin-bottom: 32px;">
+        <div class="table-container">
+            <div class="table-toolbar">
                 <div style="display: flex; align-items: center; gap: 10px;">
-                    <span class="badge badge-low-stock">&#9888; CRITICAL ATTENTION</span>
-                    <strong style="color: var(--text-bright); font-size: 0.95rem;">Replenishment Required</strong>
+                    <span class="badge badge-low-stock">Low Stock</span>
+                    <strong style="color: var(--text-bright); font-size: 0.94rem;">Items Needing Restock</strong>
                 </div>
-                <span style="font-size: 0.8rem; color: var(--text-muted);" th:text="${lowStockCount} + ' item(s) running dangerously low'"></span>
+                <span style="font-size: 0.8rem; color: var(--text-muted);" th:text="${lowStockCount} + ' item(s) below threshold'"></span>
             </div>
             <table class="cyber-table">
                 <thead>

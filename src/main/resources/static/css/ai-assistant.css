@@ -1,91 +1,84 @@
 /* ==========================================================================
-   PHARMCARE V2.0 - AI ASSISTANT WIDGET & CLINICAL COPILOT STYLES
+   PHARMCARE - FLOATING GLASS AI ASSISTANT STYLES
    ========================================================================== */
 
-/* Floating AI Assistant Trigger Button */
+/* Floating AI Assistant Trigger Pill */
 .ai-launcher-btn {
     position: fixed;
-    bottom: 24px;
-    right: 24px;
+    bottom: 22px;
+    right: 22px;
     z-index: 9990;
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    padding: 12px 20px;
-    border-radius: 30px;
-    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #064e3b 100%);
-    border: 1px solid var(--neon-cyan);
-    box-shadow: 0 8px 30px rgba(0, 229, 255, 0.3), 0 0 15px rgba(0, 255, 136, 0.2);
+    gap: 9px;
+    padding: 10px 18px;
+    border-radius: 999px;
+    background: rgba(17, 25, 42, 0.72);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.1);
     color: var(--text-bright);
-    font-size: 0.92rem;
-    font-weight: 700;
+    font-size: 0.88rem;
+    font-weight: 600;
     cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
     user-select: none;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
 }
 
 .ai-launcher-btn:hover {
-    transform: translateY(-3px) scale(1.02);
-    box-shadow: 0 12px 36px rgba(0, 229, 255, 0.45), 0 0 25px rgba(0, 255, 136, 0.35);
-    border-color: var(--neon-green);
+    transform: translateY(-2px);
+    background: rgba(26, 36, 58, 0.84);
+    border-color: rgba(56, 189, 248, 0.45);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.55);
 }
 
 .ai-launcher-btn .ai-bot-icon {
-    font-size: 1.3rem;
+    font-size: 1.15rem;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    animation: botWiggle 3.5s infinite ease-in-out;
-}
-
-@keyframes botWiggle {
-    0%, 100% { transform: rotate(0deg); }
-    15% { transform: rotate(-10deg); }
-    30% { transform: rotate(10deg); }
-    45% { transform: rotate(-5deg); }
-    60% { transform: rotate(5deg); }
-    75% { transform: rotate(0deg); }
 }
 
 .ai-launcher-btn .ai-badge-v2 {
-    background: rgba(0, 255, 136, 0.18);
+    background: rgba(52, 211, 153, 0.14);
     color: var(--neon-green);
-    border: 1px solid var(--neon-green);
+    border: 1px solid rgba(52, 211, 153, 0.3);
     font-size: 0.68rem;
     padding: 2px 7px;
-    border-radius: 12px;
+    border-radius: 999px;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.04em;
 }
 
 /* Chat Drawer / Window */
 .ai-chat-window {
     position: fixed;
-    bottom: 86px;
-    right: 24px;
-    width: 440px;
-    max-width: calc(100vw - 32px);
-    height: 600px;
-    max-height: calc(100vh - 110px);
-    background: rgba(15, 23, 42, 0.98);
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(0, 229, 255, 0.35);
-    border-radius: 16px;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7), 0 0 30px rgba(0, 229, 255, 0.15);
+    bottom: 80px;
+    right: 22px;
+    width: 420px;
+    max-width: calc(100vw - 28px);
+    height: 580px;
+    max-height: calc(100vh - 108px);
+    background: rgba(13, 19, 33, 0.78);
+    backdrop-filter: blur(26px) saturate(165%);
+    -webkit-backdrop-filter: blur(26px) saturate(165%);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     z-index: 9995;
     display: flex;
     flex-direction: column;
     overflow: hidden;
-    animation: aiModalZoomIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    animation: aiModalZoomIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
 @keyframes aiModalZoomIn {
     from {
         opacity: 0;
-        transform: scale(0.92) translateY(12px);
+        transform: scale(0.94) translateY(10px);
     }
     to {
         opacity: 1;
@@ -98,7 +91,7 @@
     align-items: center;
     justify-content: space-between;
     padding: 12px 16px;
-    background: rgba(11, 16, 26, 0.98);
+    background: rgba(255, 255, 255, 0.03);
     border-bottom: 1px solid var(--border-dim);
 }
 
@@ -109,20 +102,20 @@
 }
 
 .ai-chat-avatar {
-    width: 36px;
-    height: 36px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, rgba(0, 229, 255, 0.2), rgba(0, 255, 136, 0.2));
-    border: 1px solid var(--neon-cyan);
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.2), rgba(52, 211, 153, 0.2));
+    border: 1px solid rgba(255, 255, 255, 0.12);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.15rem;
+    font-size: 1.05rem;
 }
 
 .ai-chat-title {
-    font-size: 0.94rem;
-    font-weight: 700;
+    font-size: 0.92rem;
+    font-weight: 600;
     color: var(--text-bright);
     margin: 0;
     display: flex;
@@ -148,14 +141,14 @@
     border: 1px solid transparent;
     color: var(--text-muted);
     font-size: 0.9rem;
-    width: 32px;
-    height: 32px;
-    border-radius: 6px;
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.18s ease;
 }
 
 .ai-icon-btn:hover {
@@ -171,7 +164,7 @@
     padding: 16px;
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 12px;
     scroll-behavior: smooth;
     -webkit-overflow-scrolling: touch;
 }
@@ -179,8 +172,8 @@
 .ai-msg {
     display: flex;
     gap: 10px;
-    max-width: 95%;
-    animation: rowEntrance 0.25s ease-out;
+    max-width: 94%;
+    animation: rowEntrance 0.2s ease-out;
 }
 
 .ai-msg.user {
@@ -193,26 +186,25 @@
 }
 
 .ai-msg-bubble {
-    padding: 12px 16px;
+    padding: 11px 15px;
     border-radius: 14px;
-    font-size: 0.88rem;
+    font-size: 0.87rem;
     line-height: 1.5;
     word-break: break-word;
 }
 
 .ai-msg.user .ai-msg-bubble {
-    background: linear-gradient(135deg, #0284c7 0%, #2563eb 100%);
+    background: linear-gradient(135deg, #0284c7, #2563eb);
     color: #ffffff;
     border-bottom-right-radius: 4px;
-    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 4px 14px rgba(37, 99, 235, 0.25);
 }
 
 .ai-msg.bot .ai-msg-bubble {
-    background: var(--bg-surface-elevated, #162032);
+    background: rgba(255, 255, 255, 0.055);
     color: var(--text-bright, #f8fafc);
-    border: 1px solid var(--border-dim, #1e293b);
+    border: 1px solid var(--border-dim);
     border-bottom-left-radius: 4px;
-    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
 }
 
 .ai-msg-bubble p {
@@ -246,19 +238,19 @@
 }
 
 .ai-msg-bubble th {
-    background: rgba(0, 229, 255, 0.1);
+    background: rgba(56, 189, 248, 0.1);
     color: var(--neon-cyan);
 }
 
 /* Disclaimer Banner Box in AI responses */
 .ai-disclaimer-box {
     margin-top: 10px;
-    padding: 10px 12px;
-    background: rgba(255, 183, 3, 0.08);
+    padding: 9px 12px;
+    background: rgba(251, 191, 36, 0.08);
     border-left: 3px solid var(--neon-amber);
-    border-radius: 4px;
+    border-radius: 6px;
     font-size: 0.76rem;
-    color: #fde047;
+    color: #fde68a;
     line-height: 1.4;
 }
 
@@ -280,31 +272,31 @@
 }
 
 .ai-suggestion-chip {
-    background: rgba(0, 229, 255, 0.08);
-    border: 1px solid rgba(0, 229, 255, 0.25);
-    color: var(--neon-cyan);
-    font-size: 0.74rem;
-    font-weight: 600;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--border-dim);
+    color: var(--text-main);
+    font-size: 0.75rem;
+    font-weight: 500;
     padding: 6px 12px;
-    border-radius: 16px;
+    border-radius: 999px;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.18s ease;
     user-select: none;
     -webkit-tap-highlight-color: transparent;
     touch-action: manipulation;
 }
 
 .ai-suggestion-chip:hover {
-    background: rgba(0, 229, 255, 0.2);
-    border-color: var(--neon-cyan);
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.35);
+    color: var(--text-bright);
     transform: translateY(-1px);
-    box-shadow: 0 2px 8px rgba(0, 229, 255, 0.2);
 }
 
 /* Chat Footer & Input Row */
 .ai-chat-footer {
-    padding: 12px 16px;
-    background: rgba(11, 16, 26, 0.98);
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.025);
     border-top: 1px solid var(--border-dim);
     display: flex;
     flex-direction: column;
@@ -315,16 +307,16 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    background: var(--bg-surface, #0f1523);
-    border: 1px solid var(--border-dim, #1e293b);
-    border-radius: 24px;
+    background: rgba(9, 13, 24, 0.6);
+    border: 1px solid var(--border-dim);
+    border-radius: 999px;
     padding: 4px 6px 4px 14px;
-    transition: all 0.2s ease;
+    transition: all 0.18s ease;
 }
 
 .ai-input-wrapper:focus-within {
     border-color: var(--neon-cyan);
-    box-shadow: 0 0 0 2px rgba(0, 229, 255, 0.15);
+    box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
 }
 
 .ai-chat-input {
@@ -332,66 +324,65 @@
     background: transparent;
     border: none;
     color: var(--text-bright, #f8fafc);
-    font-size: 0.92rem;
+    font-size: 0.9rem;
     outline: none;
 }
 
 .ai-chat-input::placeholder {
-    color: var(--text-muted);
+    color: var(--text-dim);
 }
 
 .ai-mic-btn {
     background: transparent;
     border: none;
     color: var(--text-muted);
-    font-size: 1.15rem;
-    width: 36px;
-    height: 36px;
+    font-size: 1.1rem;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
-    transition: all 0.2s ease;
+    transition: all 0.18s ease;
     touch-action: manipulation;
 }
 
 .ai-mic-btn:hover {
     color: var(--neon-cyan);
-    background: rgba(0, 229, 255, 0.1);
+    background: rgba(56, 189, 248, 0.1);
 }
 
 .ai-mic-btn.listening {
     color: var(--neon-crimson);
-    background: rgba(255, 42, 109, 0.18);
+    background: rgba(251, 113, 133, 0.18);
     animation: micPulse 1s infinite alternate;
 }
 
 @keyframes micPulse {
-    from { transform: scale(1); box-shadow: 0 0 4px var(--neon-crimson); }
-    to { transform: scale(1.15); box-shadow: 0 0 12px var(--neon-crimson); }
+    from { transform: scale(1); }
+    to { transform: scale(1.12); }
 }
 
 .ai-send-btn {
-    background: var(--neon-cyan);
+    background: linear-gradient(135deg, #38bdf8, #10b981);
     border: none;
-    color: #080b11;
+    color: #070b14;
     font-size: 0.95rem;
-    width: 36px;
-    height: 36px;
+    width: 34px;
+    height: 34px;
     border-radius: 50%;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     cursor: pointer;
     font-weight: 700;
-    transition: all 0.2s ease;
+    transition: all 0.18s ease;
     touch-action: manipulation;
 }
 
 .ai-send-btn:hover {
-    background: var(--neon-green);
-    transform: scale(1.08);
+    transform: scale(1.06);
 }
 
 /* Typing Indicator Animation */
@@ -418,22 +409,21 @@
     40% { transform: scale(1); opacity: 1; }
 }
 
-/* V2.0 Header Pill */
+/* Subtle Version Pill */
 .v2-pill {
-    background: linear-gradient(135deg, rgba(0, 255, 136, 0.15), rgba(0, 229, 255, 0.15));
-    border: 1px solid var(--neon-cyan);
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.28);
     color: var(--neon-cyan);
     font-size: 0.68rem;
-    font-weight: 700;
+    font-weight: 600;
     padding: 2px 8px;
-    border-radius: 12px;
-    letter-spacing: 0.04em;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
     display: inline-flex;
     align-items: center;
     gap: 4px;
 }
 
-/* Mobile & Tablet Ultra Responsive Media Queries */
 @media (max-width: 600px) {
     .ai-chat-window {
         bottom: 0;
@@ -443,33 +433,15 @@
         max-width: 100vw;
         max-height: 100dvh;
         border-radius: 0;
-        border-left: none;
-        border-right: none;
-        border-bottom: none;
+        border: none;
     }
     .ai-chat-header {
         padding: 14px 16px;
     }
-    .ai-chat-actions .ai-icon-btn {
-        width: 38px;
-        height: 38px;
-        font-size: 1.15rem;
-    }
     .ai-launcher-btn {
-        bottom: 18px;
-        right: 18px;
+        bottom: 16px;
+        right: 16px;
         padding: 10px 16px;
-        font-size: 0.85rem;
-    }
-    .ai-chat-input {
-        font-size: 16px; /* Prevents auto-zoom on iOS/Android */
-    }
-    .ai-chat-footer {
-        padding: 10px 14px;
-        padding-bottom: max(10px, env(safe-area-inset-bottom, 12px));
-    }
-    .ai-suggestion-chip {
-        padding: 6px 12px;
-        font-size: 0.78rem;
+        font-size: 0.84rem;
     }
 }

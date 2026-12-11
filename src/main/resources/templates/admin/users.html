@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -15,9 +15,11 @@
     <link rel="stylesheet" th:href="@{/css/ai-assistant.css}">
     <style>
         .access-card {
-            background: var(--bg-card, #0f1523);
+            background: var(--bg-surface);
+            backdrop-filter: var(--blur-glass);
+            -webkit-backdrop-filter: var(--blur-glass);
             border: 1px solid var(--border-dim);
-            border-radius: 8px;
+            border-radius: var(--radius-md);
             padding: 16px;
             margin-bottom: 12px;
             transition: border-color 0.2s, box-shadow 0.2s;
@@ -58,39 +60,8 @@
 </head>
 <body>
 
-<!-- CYBER NAVIGATION BAR -->
 <!-- TOP NAVIGATION BAR -->
-<nav class="cyber-nav">
-    <a th:href="@{/admin/dashboard}" class="brand-section">
-        <div class="brand-logo">&#10010;</div>
-        <div class="brand-title">Pharm<span>Care</span> <span class="v2-pill">v2.0</span></div>
-    </a>
-    <div class="nav-links">
-        <a th:href="@{/admin/dashboard}" class="nav-link">Dashboard</a>
-        <a th:href="@{/admin/sell}" class="nav-link">Billing Desk</a>
-        <a th:href="@{/admin/add-stock}" class="nav-link">Purchase Stock</a>
-        <a th:href="@{/medicines}" class="nav-link">Medicine List</a>
-        <a th:href="@{/admin/edit}" class="nav-link">Edit Stock</a>
-        <a th:href="@{/admin/reports}" class="nav-link">Reports</a>
-        <a th:href="@{/admin/backup}" class="nav-link">Backup</a>
-        <a th:if="${isOwner}" th:href="@{/admin/users}" class="nav-link active">Staff</a>
-        <a th:if="${isOwner}" th:href="@{/admin/settings}" class="nav-link">Settings</a>
-    </div>
-    <div class="nav-actions">
-        <div th:if="${isOwner or isStaff}" style="display: flex; align-items: center; gap: 10px;">
-            <div class="nav-status">
-                <span class="pulse-dot"></span>
-                <span th:text="${isOwner ? '● Owner' : '● Staff'}">● Staff</span>
-            </div>
-            <form th:action="@{/logout}" method="post" style="margin: 0;">
-                <button type="submit" class="btn btn-outline btn-sm">Logout</button>
-            </form>
-        </div>
-        <div th:unless="${isOwner or isStaff}">
-            <a th:href="@{/login}" class="btn btn-outline btn-sm">&#128274; Staff Login</a>
-        </div>
-    </div>
-</nav>
+<nav th:replace="~{fragments/navbar :: navbar('users')}"></nav>
 
 <div class="main-container">
     <div class="page-header">

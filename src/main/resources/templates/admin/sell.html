@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -75,24 +75,26 @@
             background: rgba(255, 184, 0, 0.12);
         }
 
-        /* ValueSoft Cash Memo Card */
+        /* Cash Memo Glass Card */
         .bill-entry-card {
             background: var(--bg-surface);
+            backdrop-filter: var(--blur-glass);
+            -webkit-backdrop-filter: var(--blur-glass);
             border: 1px solid var(--border-dim);
-            border-radius: 10px;
-            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+            border-radius: var(--radius-md);
+            box-shadow: 0 10px 36px rgba(0, 0, 0, 0.3), var(--glass-highlight);
             overflow: hidden;
             display: flex;
             flex-direction: column;
         }
 
-        /* Invoice Header Bar matching Image 2 */
+        /* Invoice Header Bar */
         .bill-header-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
             gap: 10px;
-            background: var(--bg-surface-elevated);
-            padding: 12px 16px;
+            background: rgba(255, 255, 255, 0.025);
+            padding: 14px 18px;
             border-bottom: 1px solid var(--border-dim);
             align-items: flex-end;
         }
@@ -103,18 +105,17 @@
         }
         .bill-header-label {
             font-size: 0.72rem;
-            font-weight: 700;
+            font-weight: 600;
             color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.02em;
         }
         .bill-header-input {
             width: 100%;
-            background: var(--bg-base);
+            background: var(--bg-input);
             border: 1px solid var(--border-dim);
             color: var(--text-bright);
-            padding: 7px 10px;
-            border-radius: 5px;
+            padding: 8px 10px;
+            border-radius: var(--radius-sm);
             font-size: 0.85rem;
             outline: none;
             box-sizing: border-box;
@@ -146,13 +147,16 @@
             position: sticky;
             top: 0;
             z-index: 10;
-            background: #0d121c;
-            color: var(--neon-cyan);
-            font-weight: 700;
-            padding: 8px 10px;
+            background: rgba(15, 23, 42, 0.92);
+            backdrop-filter: blur(12px);
+            color: var(--text-muted);
+            font-weight: 600;
+            font-size: 0.74rem;
+            text-transform: uppercase;
+            padding: 9px 10px;
             border-bottom: 1px solid var(--border-dim);
-            border-right: 1px solid rgba(255, 255, 255, 0.05);
-            letter-spacing: 0.02em;
+            border-right: 1px solid rgba(255, 255, 255, 0.04);
+            letter-spacing: 0.03em;
         }
         .retail-grid-table tbody td {
             padding: 4px 6px;
@@ -198,7 +202,7 @@
 
         /* Active item info preview bar */
         .active-item-dock {
-            background: var(--bg-surface-elevated);
+            background: rgba(255, 255, 255, 0.025);
             border-top: 1px solid var(--border-dim);
             padding: 10px 18px;
             font-size: 0.82rem;
@@ -214,10 +218,10 @@
             font-weight: 600;
         }
 
-        /* Financial Footer Summary matching Image 2 */
+        /* Financial Footer Summary */
         .bill-footer-stats {
-            background: var(--bg-surface-elevated);
-            border-top: 2px solid var(--border-dim);
+            background: rgba(255, 255, 255, 0.035);
+            border-top: 1px solid var(--border-dim);
             padding: 16px 20px;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
@@ -267,68 +271,18 @@
 <body>
 
 <!-- TOP NAVIGATION BAR -->
-<nav class="cyber-nav">
-    <a th:href="@{/admin/dashboard}" class="brand-section">
-        <div class="brand-logo">&#10010;</div>
-        <div class="brand-title">Pharm<span>Care</span> <span class="v2-pill">v2.0</span></div>
-    </a>
-    <div class="nav-links">
-        <a th:href="@{/admin/dashboard}" class="nav-link">Dashboard</a>
-        <a th:href="@{/admin/sell}" class="nav-link active">Billing Desk</a>
-        <a th:href="@{/admin/add-stock}" class="nav-link">Purchase Stock</a>
-        <a th:href="@{/medicines}" class="nav-link">Medicine List</a>
-        <a th:href="@{/admin/edit}" class="nav-link">Edit Stock</a>
-        <a th:href="@{/admin/reports}" class="nav-link">Reports</a>
-        <a th:href="@{/admin/backup}" class="nav-link">Backup</a>
-        <a th:if="${isOwner}" th:href="@{/admin/users}" class="nav-link">Staff</a>
-        <a th:if="${isOwner}" th:href="@{/admin/settings}" class="nav-link">Settings</a>
-    </div>
-    <div class="nav-actions">
-        <div th:if="${isOwner or isStaff}" style="display: flex; align-items: center; gap: 10px;">
-            <div class="nav-status">
-                <span class="pulse-dot"></span>
-                <span th:text="${isOwner ? '● Owner' : '● Staff'}">● Staff</span>
-            </div>
-            <form th:action="@{/logout}" method="post" style="margin: 0;">
-                <button type="submit" class="btn btn-outline btn-sm">Logout</button>
-            </form>
-        </div>
-        <div th:unless="${isOwner or isStaff}">
-            <a th:href="@{/login}" class="btn btn-outline btn-sm">&#128274; Staff Login</a>
-        </div>
-    </div>
-</nav>
+<nav th:replace="~{fragments/navbar :: navbar('sell')}"></nav>
 
 <div class="main-container">
-    <!-- MODULES RIBBON (IMAGE 1: EXACT SHOP OPERATIONS HUB) -->
-    <div class="modules-ribbon">
-        <button type="button" class="module-tab-btn active" id="tabSale" onclick="switchOperationMode('SALE')">
-            &#128179; Retail Sale (F1)
-        </button>
-        <a th:href="@{/admin/add-stock}" class="module-tab-btn cyan-tab" id="tabPurchase">
-            &#128230; Purchase Stock (F2)
-        </a>
-        <button type="button" class="module-tab-btn amber-tab" id="tabSaleReturn" onclick="switchOperationMode('SALE_RETURN')">
-            &#8635; Sale Return
-        </button>
-        <button type="button" class="module-tab-btn amber-tab" id="tabPurchaseReturn" onclick="switchOperationMode('PURCHASE_RETURN')">
-            &#8634; Purchase Return
-        </button>
-        <button type="button" class="module-tab-btn" id="tabBrkCust" onclick="switchOperationMode('BRK_CUST')">
-            &#9888; Customer Return
-        </button>
-        <button type="button" class="module-tab-btn" id="tabBrkComp" onclick="switchOperationMode('BRK_COMP')">
-            &#128680; Return to Supplier
-        </button>
-        <button type="button" class="module-tab-btn" id="tabPaySupplier" onclick="switchOperationMode('PAY_SUPPLIER')">
-            &#128179; Pay Supplier
-        </button>
-        <button type="button" class="module-tab-btn" id="tabPayParty" onclick="switchOperationMode('PAY_PARTY')">
-            &#128181; Receive Payment
-        </button>
-        <button type="button" class="module-tab-btn" id="tabVoucher" onclick="switchOperationMode('VOUCHER')">
-            &#128221; Expense Voucher
-        </button>
+    <div class="page-header" style="margin-bottom: 18px;">
+        <div>
+            <h1 class="page-title">Billing Desk</h1>
+            <p class="page-subtitle">Create customer invoices, sell strips or loose units, and update stock automatically</p>
+        </div>
+        <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+            <a th:href="@{/admin/add-stock}" class="btn btn-outline btn-sm">+ Receive Stock</a>
+            <a th:href="@{/admin/reports?tab=sales}" class="btn btn-outline btn-sm">Sales History</a>
+        </div>
     </div>
 
     <!-- DYNAMIC STATUS NOTIFICATION -->
@@ -337,18 +291,15 @@
         <span id="statusAlertMsg"></span>
     </div>
 
-    <!-- RETAIL SALE ENTRY CARD (MATCHING IMAGE 2) -->
+    <!-- RETAIL SALE ENTRY CARD -->
     <div class="bill-entry-card">
         <!-- TOP TITLE BAR -->
-        <div style="background: rgba(0, 0, 0, 0.35); padding: 10px 16px; border-bottom: 1px solid var(--border-dim); display: flex; justify-content: space-between; align-items: center;">
-            <div style="display: flex; align-items: center; gap: 8px;">
-                <span style="color: var(--neon-green); font-size: 1.1rem; font-weight: 700;">&#128203;</span>
-                <span id="entrySheetTitle" style="font-weight: 700; color: var(--text-bright); font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.05em;">Billing Desk (Cash Memo)</span>
-            </div>
-            <div style="display: flex; gap: 8px; font-size: 0.78rem; color: var(--text-muted);">
-                <span><kbd class="shortcut-badge">F2</kbd> Product Search</span>
+        <div style="background: rgba(255, 255, 255, 0.03); padding: 10px 18px; border-bottom: 1px solid var(--border-dim); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;">
+            <span id="entrySheetTitle" style="font-weight: 600; color: var(--text-bright); font-size: 0.92rem;">Cash Memo</span>
+            <div style="display: flex; gap: 10px; font-size: 0.76rem; color: var(--text-muted); flex-wrap: wrap;">
+                <span><kbd class="shortcut-badge">F2</kbd> Search</span>
                 <span><kbd class="shortcut-badge">Ins</kbd> Add Row</span>
-                <span><kbd class="shortcut-badge">Ctrl+S</kbd> Save Bill</span>
+                <span><kbd class="shortcut-badge">Ctrl+S</kbd> Save</span>
             </div>
         </div>
 
@@ -1011,7 +962,7 @@
         document.getElementById('statNoOfItems').textContent = totalItems;
         document.getElementById('statTotalQuantity').textContent = totalQuantity;
         document.getElementById('statPrdAmt').textContent = '₹' + prdAmt.toFixed(2);
-        document.getElementById('statDiscount').textContent = '-₹' + totalDiscounttoFixed(2);
+        document.getElementById('statDiscount').textContent = '-₹' + totalDisc.toFixed(2);
         document.getElementById('statCGST').textContent = '₹' + totalCGST.toFixed(2);
         document.getElementById('statSGST').textContent = '₹' + totalSGST.toFixed(2);
         document.getElementById('statRoundOff').textContent = (roundOff >= 0 ? '+₹' : '-₹') + Math.abs(roundOff).toFixed(2);

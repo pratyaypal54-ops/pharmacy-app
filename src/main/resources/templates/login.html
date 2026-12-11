@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
@@ -21,8 +21,8 @@
     <!-- BRAND EMBLEM -->
     <div style="text-align: center; margin-bottom: 24px;">
         <div class="brand-logo" style="width: 48px; height: 48px; font-size: 1.5rem; margin: 0 auto 12px auto;">&#10010;</div>
-        <div class="brand-title" style="font-size: 1.4rem;">Pharm<span>Care</span> <span class="v2-pill">v2.0</span></div>
-        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 4px 0 0 0;">AI-Powered Local Pharmacy Management &amp; Retail POS</p>
+        <div class="brand-title" style="font-size: 1.4rem;">Pharm<span>Care</span></div>
+        <p style="color: var(--text-muted); font-size: 0.85rem; margin: 4px 0 0 0;">Pharmacy Management &amp; Retail POS</p>
     </div>
 
     <!-- ALERTS -->
@@ -34,9 +34,7 @@
     </div>
 
     <!-- LOGIN CARD -->
-    <div class="cyber-card" style="position: relative; overflow: hidden;">
-        <div style="position: absolute; top: 0; left: 0; right: 0; height: 3px; background: linear-gradient(90deg, var(--neon-cyan), var(--neon-green));"></div>
-        
+    <div class="cyber-card">
         <form th:action="@{/login}" method="post">
             <div class="form-group">
                 <label class="form-label" for="usernameInput">Username</label>
